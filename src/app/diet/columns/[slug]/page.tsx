@@ -48,7 +48,8 @@ export default async function DietColumnDetailPage({ params }: { params: Params 
         listHref: "/diet/columns",
         listLabel: "다이어트 칼럼",
         ctaLabel: "매일감비환 다이어트 처방 안내",
-        formUrl: clinic.contact.onlineFormDiet,
+        formUrl: clinic.contact.dietConsult,
+        formLabel: "상담신청",
       }}
     />
   );

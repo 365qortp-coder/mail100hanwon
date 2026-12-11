@@ -8,7 +8,6 @@ export const pricing: PricingItem[] = [
   {
     label: "매일감비환 다이어트 한약",
     packages: [
-      { name: "1개월 다이어트 (5통)", price: 110000, unit: "원" },
       { name: "2개월 다이어트 (10통)", price: 179000, unit: "원" },
       { name: "3개월 다이어트 (15통)", price: 259000, unit: "원" },
       { name: "2개월 + 6개월 요요케어 (20통)", price: 339000, unit: "원" },

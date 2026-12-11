@@ -69,7 +69,7 @@ export default function AboutPage() {
                   { label: "경력", value: `개원 ${clinic.stats.yearsOpen}년차 · 누적 진료 ${(clinic.stats.totalConsults / 10000).toFixed(0)}만건+` },
                   { label: "공진단", value: `한의원 내 직접 조제 ${(clinic.stats.gongjindanUnits / 10000).toFixed(0)}만구+` },
                   { label: "학회·단체", value: "대한한방비만학회 · 대한상한금궤학회(교육위원 전) · 열린의사회 · 국경없는의사회" },
-                  { label: "진료 방식", value: "대면 + 비대면 (전국 처방 가능)" },
+                  { label: "진료 방식", value: "내원 진료 + 공진단 비대면 (서울 지역)" },
                 ]}
               />
             </div>
@@ -128,12 +128,11 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <h2 className={`${subHeading} mb-3`}>비대면 진료에 대한 입장</h2>
+              <h2 className={`${subHeading} mb-3`}>진료 방식 안내</h2>
               <p className="text-base text-[#525252] leading-[1.8]">
-                매일백세한의원은 비대면 진료를 적극 운영하지만, 안전한 처방을 위해
-                구글 설문지를 통한 자세한 체질·증상 확인과 원장님의 전화 상담을
-                반드시 거칩니다. 멀리 계셔도 진료의 질이 떨어지지 않도록 운영하고
-                있습니다.
+                다이어트 한약은 2026년 12월 24일부터 한의원 내원 진료로만
+                처방합니다. 공진단은 서울 지역에 한해 비대면 진료도 운영하며,
+                설문지와 원장 전화 상담을 반드시 거칩니다.
               </p>
             </div>
           </div>
@@ -162,7 +161,7 @@ export default function AboutPage() {
             <h2 className={`${subHeading} mb-6`}>진료 항목</h2>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
-                { title: "매일감비환 다이어트", desc: "기초대사량 회복에 특화된 한방 다이어트. 비대면 전국 처방.", href: "/diet" },
+                { title: "매일감비환 다이어트", desc: "기초대사량 회복에 특화된 한방 다이어트. 내원 진료(네이버 예약).", href: "/diet" },
                 { title: "공진단 · 총명공진단", desc: "원장이 직접 제조하는 사향·녹용 공진단. 수험생·갱년기·기력회복.", href: "/gongjindan" },
                 { title: "무릎관절 NMC", desc: "염증 무력화→구조 재건 한방 프로토콜. 침·한약 병행 치료.", href: "/nmc" },
               ].map((item) => (

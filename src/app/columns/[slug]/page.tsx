@@ -165,8 +165,7 @@ export default async function ColumnDetailPage({ params }: { params: Params }) {
           <h3 className="font-serif text-xl tracking-[-0.02em] text-[#0a0a0a] mb-3">상담·예약 안내</h3>
           <p className="text-sm text-[#525252] mb-5 leading-[1.8]">
             본 칼럼은 일반적인 한방 건강 정보를 담고 있으며, 개인 체질에 따라
-            적합한 처방이 달라질 수 있습니다. 자세한 상담은 전화·카카오톡 또는
-            비대면 진료 신청을 이용해 주세요.
+            적합한 처방이 달라질 수 있습니다. 자세한 상담은 전화·카카오톡 또는 네이버 예약을 이용해 주세요.
           </p>
           <CTAButtons compact />
         </div>

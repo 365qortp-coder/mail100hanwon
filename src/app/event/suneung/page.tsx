@@ -9,7 +9,7 @@ import { clinic } from "@/data/clinic";
 export const metadata: Metadata = buildMetadata({
   title: "수능 총명공진단 안내",
   description:
-    "수능을 앞둔 수험생을 위한 매일백세한의원의 총명공진단. 정통 처방에 기억력·집중력 관리를 더한 매일백세한의원 특화 처방입니다. 비대면 진료로 전국 어디서나 가능합니다.",
+    "수능을 앞둔 수험생을 위한 매일백세한의원의 총명공진단. 정통 처방에 기억력·집중력 관리를 더한 매일백세한의원 특화 처방입니다. 서울 지역은 비대면 진료도 가능합니다.",
   path: "/event/suneung",
   keywords: [
     "수능 공진단",
@@ -45,7 +45,7 @@ export default function SuneungPage() {
           <p className="mt-5 text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
             장시간 공부에 필요한 체력 관리, 기억력·집중력 보강을 함께 고려한
             매일백세한의원의 총명공진단. 수능 3~6개월 전부터 시작하시는 분이
-            많습니다. 비대면 진료로 전국 어디서나 처방받으실 수 있습니다.
+            많습니다. 서울 지역은 비대면 진료로도 처방받으실 수 있습니다.
           </p>
           <div className="mt-8 max-w-2xl">
             <CTAButtons formUrl={clinic.contact.onlineFormGongjindan} />
@@ -60,7 +60,7 @@ export default function SuneungPage() {
             { label: "대상", value: "수능 수험생 (고1~고3)" },
             { label: "복용 시작 시기", value: "수능 3~6개월 전 권장" },
             { label: "단기 복용", value: "수능 직전 단기 집중 처방도 가능" },
-            { label: "진료 방식", value: "대면 + 비대면 (전국 택배)" },
+            { label: "진료 방식", value: "대면 + 비대면 (서울 지역)" },
             { label: "보호자 동반", value: "고등학생 미만은 보호자와 함께 상담 권장" },
           ]}
         />
