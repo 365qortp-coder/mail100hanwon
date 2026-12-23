@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Section } from "@/components/Section";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { CTAButtons } from "@/components/CTAButtons";
+import { DietNotice } from "@/components/DietNotice";
 import { articleSchema, jsonLdScript } from "@/lib/schema";
 import { clinic } from "@/data/clinic";
 import { type Column, getColumnImage, getColumnUrl } from "@/lib/columns";
@@ -15,6 +16,8 @@ type SectionInfo = {
   listLabel: string;
   ctaLabel: string;
   formUrl?: string;
+  formLabel?: string;
+  naverUrl?: string;
 };
 
 type Props = {
@@ -55,6 +58,7 @@ export function ColumnDetailPage({ col, related, section }: Props) {
       />
 
       <article className="mx-auto max-w-3xl px-5 md:px-8 py-10 md:py-14">
+        {section.href === "/diet" && <DietNotice compact />}
         <header className="mb-10 pb-7 border-b border-black/[0.07]">
           <div className="flex items-center gap-2 text-xs text-[#888] mb-4">
             <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F5] text-[#525252] font-bold">
@@ -140,10 +144,10 @@ export function ColumnDetailPage({ col, related, section }: Props) {
           <h3 className="font-serif text-xl tracking-[-0.02em] text-[#0a0a0a] mb-3">상담·예약 안내</h3>
           <p className="text-sm text-[#525252] mb-5 leading-[1.8]">
             본 칼럼은 일반적인 한방 건강 정보를 담고 있으며, 개인 체질에 따라
-            적합한 처방이 달라질 수 있습니다. 자세한 상담은 전화·카카오톡 또는
-            비대면 진료 신청을 이용해 주세요.
+            적합한 처방이 달라질 수 있습니다. 자세한 상담은 전화·카카오톡{section.href === "/gongjindan" ? " 또는 비대면 진료 신청(서울 지역)" : section.href === "/diet" ? " 또는 상담신청" : " 또는 네이버 예약"}을
+            이용해 주세요.
           </p>
-          <CTAButtons compact formUrl={section.formUrl} />
+          <CTAButtons compact formUrl={section.formUrl} formLabel={section.formLabel} naverUrl={section.naverUrl} />
         </div>
 
         {related.length > 0 && (

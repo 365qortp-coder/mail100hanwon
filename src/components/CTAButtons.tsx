@@ -17,7 +17,7 @@ export function CTAButtons({
   const sizeClass = compact ? "py-3 px-4 text-sm" : "py-4 px-5 text-base";
   const useNaver = Boolean(naverUrl);
   const targetForm = formUrl;
-  const targetLabel = formLabel ?? "비대면 진료 신청";
+  const targetLabel = formLabel ?? "비대면 진료 신청 (서울)";
   return (
     <div className="flex flex-col sm:flex-row gap-3">
       <a

@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!loc) return {};
 
   const title = `${loc.name} 한의원 | 매일백세한의원`;
-  const description = `${loc.name}에서 가까운 매일백세한의원. 매일감비환 다이어트 한약, 공진단, 총명공진단 처방. ${loc.access}. 비대면 진료도 가능합니다.`;
+  const description = `${loc.name}에서 가까운 매일백세한의원. 매일감비환 다이어트 한약, 공진단, 총명공진단 처방. ${loc.access}. 공진단은 서울 지역 비대면 진료도 가능합니다.`;
 
   return buildMetadata({
     title,
@@ -87,7 +87,7 @@ export default async function LocationPage({ params }: { params: Params }) {
             { label: "접근성", value: loc.access },
             { label: "특징", value: loc.highlights.join(", ") },
             { label: "진료 항목", value: "매일감비환 · 공진단 · 총명공진단 · 통증" },
-            { label: "비대면 가능", value: "다이어트 한약, 공진단, 총명공진단 (전국 택배)" },
+            { label: "비대면 진료", value: "공진단·총명공진단만, 서울 지역 (다이어트 한약은 내원 진료)" },
           ]}
         />
 
@@ -102,8 +102,7 @@ export default async function LocationPage({ params }: { params: Params }) {
             수험생을 위한 <b>총명공진단</b>입니다.
           </p>
           <p>
-            특히 {loc.name}에서는 다음과 같은 분들이 자주 내원하시거나 비대면
-            진료를 신청하십니다.
+            특히 {loc.name}에서는 다음과 같은 분들이 자주 내원하십니다.
           </p>
           <ul>
             <li>출산 후 다이어트가 필요한 엄마들 (매일감비환)</li>
@@ -114,15 +113,14 @@ export default async function LocationPage({ params }: { params: Params }) {
           <p>
             {loc.type === "city" || loc.name === "서울 전역" ? (
               <>
-                {loc.name}에서 직접 내원이 어렵다면 비대면 진료를 이용해
-                보세요. 구글 설문지 작성 → 원장님 전화 상담 → 한약 택배 발송
-                순서로 진행되며, 영업일 기준 2~5일 이내에 받아보실 수 있습니다.
+                {loc.name}에서 오시는 분도 다이어트 한약은 한의원 내원 진료로 처방합니다.
+                네이버 예약으로 편한 시간에 오세요. 공진단 비대면 진료는 서울
+                지역에 한해 가능합니다.
               </>
             ) : (
               <>
                 {loc.name}에서 매일백세한의원까지는 {loc.access} 거리이며,
-                직접 내원이 부담스러우신 분은 비대면 진료를 이용하시면
-                편리합니다.
+                네이버 예약으로 편한 시간에 오세요.
               </>
             )}
           </p>

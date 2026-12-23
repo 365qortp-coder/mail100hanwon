@@ -11,11 +11,11 @@ import { faqs } from "@/data/faq";
 export const metadata: Metadata = buildMetadata({
   title: "자주 묻는 질문",
   description:
-    "매일백세한의원에 자주 묻는 질문 모음. 비대면 진료 방법, 매일감비환 다이어트 한약, 공진단, 총명공진단, 위치·예약 안내까지 한눈에 확인하세요.",
+    "매일백세한의원에 자주 묻는 질문 모음. 매일감비환 다이어트 한약(내원 진료), 공진단(서울 지역 비대면), 총명공진단, 위치·예약 안내까지 한눈에 확인하세요.",
   path: "/faq",
   keywords: [
     "매일백세한의원 FAQ",
-    "비대면 진료 방법",
+    "공진단 비대면 진료",
     "감비환 자주 묻는 질문",
     "공진단 질문",
     "총명공진단 질문",
@@ -43,7 +43,7 @@ export default function FAQPage() {
         <SectionTitle
           eyebrow="FAQ"
           title="자주 묻는 질문"
-          subtitle="비대면 진료, 매일감비환, 공진단, 총명공진단 관련 자주 묻는 질문을 모았습니다."
+          subtitle="매일감비환, 공진단(서울 지역 비대면), 총명공진단 관련 자주 묻는 질문을 모았습니다."
         />
 
         <div className="space-y-12">

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { faqSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
+import { DietNotice } from "@/components/DietNotice";
 import { clinic } from "@/data/clinic";
 import { getColumnsBySection, getColumnUrl, getColumnImage, type ColumnMeta } from "@/lib/columns";
 
 export const metadata: Metadata = buildMetadata({
   title: "매일감비환 | 40~60대 엄마 기초대사량 회복 다이어트 한약",
   description:
-    "40대~갱년기 엄마들을 위한 기초대사 회복 다이어트 한약 매일감비환. 2026년 기준 7만건 이상 처방. 알약 개수로 1~8단계 복용량 조절, 감량기와 요요방지기를 나눈 처방. 1달 11만원~, 비대면 전국 처방.",
+    "40대~갱년기 엄마들을 위한 기초대사 회복 다이어트 한약 매일감비환. 2026년 기준 7만건 이상 처방. 알약 개수로 1~8단계 복용량 조절, 감량기와 요요방지기를 나눈 처방. 2달 179,000원부터, 한의원 내원 진료로 처방.",
   path: "/diet",
   ogImage: "/photos/diet-product.webp",
   keywords: [
@@ -25,7 +26,7 @@ export const metadata: Metadata = buildMetadata({
     "폐경후다이어트",
     "요요방지한약",
     "체지방감량한약",
-    "비대면다이어트",
+    "다이어트한의원",
     "다이어트한약가격",
     "감비환효과",
     "감비환부작용",
@@ -50,8 +51,8 @@ const faqs = [
     a: "다른 치료와 견주어 어느 쪽이 낫다고 말씀드릴 수는 없습니다. 감비환이 어떤 방식인지만 말씀드리면, 알약 개수로 복용량을 1~8단계까지 조절하고 처방 기간도 감량기와 요요방지기를 나누어 설계합니다. 다만 마황이 들어가 있어 심혈관 질환이나 갑상선 기능 항진증 등이 있으면 맞지 않을 수 있습니다. 현재 사용 중이거나 중단한 약이 있다면 상담에서 알려 주시면 함께 검토합니다.",
   },
   {
-    q: "비대면으로 처방받을 수 있나요?",
-    a: "가능합니다. 전화(0507-1467-0195) 또는 카카오톡으로 문의 → 구글 설문지 작성 → 원장 송원석 전화 상담 → 처방 후 택배 발송(영업일 2~5일). 전국 어디서나 받으실 수 있습니다.",
+    q: "지방에 사는데 택배로 받을 수는 없나요?",
+    a: "다이어트 한약 비대면 진료는 2026년 12월 23일로 종료되었습니다. 12월 24일부터는 한의원 내원 진료로만 처방해드려요. 지방에 계신 분은 카카오톡으로 사는 지역을 남겨주세요. 가까운 곳에서 똑같은 진료 받으실 수 있게 되면 가장 먼저 연락드릴게요.",
   },
   {
     q: "얼마나 빨리 효과가 나타나나요?",
@@ -89,8 +90,8 @@ const targetGroups = [
     desc: "굶어서 뺐다가 다시 찌는 패턴은 근육 손실 → 기초대사량 하락의 악순환입니다. 감량기 이후 6개월 요요방지 플랜을 함께 처방합니다.",
   },
   {
-    title: "한의원이 멀어서 비대면을 원하는 분",
-    desc: "전국 어디서나 전화·카카오톡 상담 후 택배로 수령 가능합니다.",
+    title: "지방에 계셔서 오시기 어려운 분",
+    desc: "카카오톡으로 사는 지역을 남겨주세요. 가까운 곳에서 똑같은 진료 받으실 수 있게 되면 가장 먼저 연락드릴게요.",
   },
 ];
 
@@ -160,7 +161,7 @@ function DietCTA({ dark = false, center = false }: { dark?: boolean; center?: bo
         <span aria-hidden>→</span>
       </a>
       <a
-        href={clinic.contact.onlineFormDiet}
+        href={clinic.contact.dietConsult}
         target="_blank"
         rel="noopener noreferrer"
         className={
@@ -170,7 +171,7 @@ function DietCTA({ dark = false, center = false }: { dark?: boolean; center?: bo
         }
       >
         <FormIcon />
-        비대면 진료 신청
+        상담신청
       </a>
     </div>
   );
@@ -188,7 +189,7 @@ export default function DietPage() {
         brand: { "@type": "Brand", name: "매일백세한의원" },
         offers: {
           "@type": "Offer",
-          price: "110000",
+          price: "179000",
           priceCurrency: "KRW",
           availability: "https://schema.org/InStock",
           seller: { "@type": "Organization", name: clinic.name },
@@ -210,7 +211,7 @@ export default function DietPage() {
             <p className="text-base md:text-[1.05rem] text-[#525252] leading-[1.75] max-w-[440px] mb-9">
               40~60대 엄마들의 기초대사량 회복에 특화된 매일감비환.
               체지방 위주로 빼고, 근육은 지키며, 6개월 요요방지까지.
-              비대면으로 전국 어디서나 처방받으실 수 있습니다.
+              한의원에서 직접 보고 딱 맞게 처방해드려요.
             </p>
 
             {/* 수치 배지 */}
@@ -219,7 +220,7 @@ export default function DietPage() {
                 { num: "7만건+", label: "2026년 누적 처방" },
                 { num: "1~8단계", label: "복용량 미세 조절" },
                 { num: "감량기+요요방지기", label: "기간을 나눈 처방" },
-                { num: "11만원~", label: "1달 처방 시작가" },
+                { num: "179,000원~", label: "2달 처방 시작가" },
               ].map((b) => (
                 <div
                   key={b.label}
@@ -251,6 +252,9 @@ export default function DietPage() {
           </div>
         </div>
       </section>
+
+      {/* ── 01-1 진료 방식 안내 (2026-12-24) ── */}
+      <DietNotice />
 
       {/* ── 02 원장 스토리 ── */}
       <section className="bg-[#F8F6F2] border-t border-black/[0.05]">
@@ -334,7 +338,7 @@ export default function DietPage() {
               { num: "감량기", label: "2~3개월 설계" },
               { num: "요요방지기", label: "6개월 설계" },
               { num: "0.3%", label: "간수치 이상 발생률" },
-              { num: "전국", label: "비대면 택배 처방" },
+              { num: "내원", label: "직접 보고 처방" },
             ].map((s, i) => (
               <div
                 key={s.label}
@@ -500,8 +504,8 @@ export default function DietPage() {
                   { item: "복용량 조절", ours: "1~8단계 — 알약 개수로 조절" },
                   { item: "핵심 약재", ours: "마황 (에페드린) — 기저질환 확인이 먼저" },
                   { item: "처방 설계", ours: "감량기 2~3개월 + 요요방지기 6개월" },
-                  { item: "1달 비용", ours: "11만원~" },
-                  { item: "처방 방법", ours: "비대면 가능 (설문 → 전화 상담 → 택배)" },
+                  { item: "비용", ours: "2달 179,000원~" },
+                  { item: "처방 방법", ours: "한의원 내원 진료 (네이버 예약)" },
                   { item: "반응이 있을 때", ours: "끊는 대신 한 단계 낮춰 다시 확인" },
                   { item: "확인이 필요한 경우", ours: "심혈관 질환·갑상선 기능 항진증·임신·수유·복용 중인 약" },
                 ].map((row) => (
@@ -528,36 +532,36 @@ export default function DietPage() {
             <p className="text-sm text-[#525252] mt-4">기간이 길어질수록 가성비가 커져요</p>
           </div>
 
-          {/* 추천 패키지 카드 */}
+          {/* 추천 패키지 카드 — 순서: 3+9 → 2+6(추천) → 3달 → 2달 (2026-12-24) */}
           <div className="grid sm:grid-cols-2 gap-4 mb-5">
-            <div className="sn-reveal rn-card relative rounded-[20px] border-2 border-[var(--brand-primary)] bg-[var(--brand-primary-light)] p-7">
+            <div className="sn-reveal rn-card relative rounded-[20px] border border-black bg-[#0a0a0a] text-white p-7">
+              <p className="text-[11px] font-bold text-[var(--brand-primary)] tracking-[0.18em] uppercase mb-3">3달 감량 + 9개월 요요관리</p>
+              <p className="font-serif text-[2.5rem] leading-none tracking-tight mb-3">479,000<span className="text-xl">원</span></p>
+              <p className="text-sm font-bold text-white mb-1">한달 39,920원</p>
+              <p className="text-xs text-white/50">체중 많이 빼야 하는 분 · 최대 효과</p>
+            </div>
+            <div className="sn-reveal rn-card relative rounded-[20px] border-2 border-[var(--brand-primary)] bg-[var(--brand-primary-light)] p-7" style={{ transitionDelay: "70ms" }}>
               <p className="absolute -top-3 left-5 bg-[var(--brand-primary)] text-white text-[11px] font-bold px-3 py-1 rounded-full">추천</p>
               <p className="text-[11px] font-bold text-[var(--brand-primary)] tracking-[0.18em] uppercase mb-3">2달 감량 + 6개월 요요관리</p>
               <p className="font-serif text-[2.5rem] leading-none text-[#0a0a0a] tracking-tight mb-3">339,000<span className="text-xl">원</span></p>
+              <p className="text-sm font-bold text-[var(--brand-primary)] mb-1">한달 42,375원</p>
               <p className="text-xs text-[#525252]">감량 2달 + 요요방지 6개월 패키지</p>
-            </div>
-            <div className="sn-reveal rn-card relative rounded-[20px] border border-black bg-[#0a0a0a] text-white p-7" style={{ transitionDelay: "70ms" }}>
-              <p className="text-[11px] font-bold text-[var(--brand-primary)] tracking-[0.18em] uppercase mb-3">3달 감량 + 9개월 요요관리</p>
-              <p className="font-serif text-[2.5rem] leading-none tracking-tight mb-3">479,000<span className="text-xl">원</span></p>
-              <p className="text-xs text-white/50">체중 많이 빼야 하는 분 · 최대 효과</p>
             </div>
           </div>
 
-          {/* 단기 옵션 */}
+          {/* 다이어트만 */}
           <div className="sn-reveal rounded-[20px] border border-black/[0.07] bg-white p-6 mb-4">
-            <p className="text-[11px] font-bold text-[#8C8A87] tracking-[0.18em] uppercase mb-4">단기 옵션 (처음 시작하시는 분)</p>
-            <div className="grid grid-cols-3 gap-3 text-center text-sm">
+            <p className="text-[11px] font-bold text-[#8C8A87] tracking-[0.18em] uppercase mb-4">다이어트만</p>
+            <div className="grid grid-cols-2 gap-3 text-center text-sm">
               <div>
-                <p className="font-bold text-[#0a0a0a]">1달</p>
-                <p className="text-[var(--brand-primary)] font-extrabold text-lg mt-1">110,000원</p>
+                <p className="font-bold text-[#0a0a0a]">3달</p>
+                <p className="text-[var(--brand-primary)] font-extrabold text-lg mt-1">259,000원</p>
+                <p className="text-xs text-[#525252] mt-0.5">한달 86,400원</p>
               </div>
               <div>
                 <p className="font-bold text-[#0a0a0a]">2달</p>
-                <p className="text-[var(--brand-primary)] font-extrabold text-lg mt-1">209,000원</p>
-              </div>
-              <div>
-                <p className="font-bold text-[#0a0a0a]">3달</p>
-                <p className="text-[var(--brand-primary)] font-extrabold text-lg mt-1">299,000원</p>
+                <p className="text-[var(--brand-primary)] font-extrabold text-lg mt-1">179,000원</p>
+                <p className="text-xs text-[#525252] mt-0.5">한달 89,500원</p>
               </div>
             </div>
           </div>
@@ -580,11 +584,10 @@ export default function DietPage() {
           </div>
           <ol className="space-y-3">
             {[
-              "전화(0507-1467-0195) 또는 카카오톡 채널로 문의",
-              "구글 설문지 작성 (비대면) 또는 내원 (대면)",
-              "원장 송원석 전화·대면 상담 (체질·생활 패턴 파악)",
-              "처방 결정 후 감비환 제조",
-              "영업일 2~5일 이내 전국 택배 발송 또는 직접 수령",
+              "네이버 예약 (또는 전화 0507-1467-0195 · 카카오톡 문의)",
+              "한의원 내원",
+              "원장 송원석 대면 상담 (체질·생활 패턴 파악)",
+              "체질에 맞춘 감비환 처방",
             ].map((step, i) => (
               <li
                 key={i}
@@ -666,8 +669,8 @@ export default function DietPage() {
             <span className="text-white/70">처방은 체질 확인 후</span>
           </h2>
           <p className="text-white/40 mb-12 max-w-xl mx-auto text-base leading-[1.8]">
-            안 맞는 분께는 권하지 않습니다. 전화·카카오톡·비대면 신청 모두 가능합니다.
-            평일 09:30~18:30, 토요일 09:30~13:00.
+            안 맞는 분께는 권하지 않습니다. 한의원 내원 진료로 처방합니다.
+            진료시간·휴일은 네이버 예약에서 확인해주세요.
           </p>
           <DietCTA dark center />
           <p className="mt-10 text-white/35 text-sm">

@@ -12,7 +12,7 @@ export function clinicSchema() {
     telephone: clinic.contact.phoneInternational,
     image: `${clinic.url}/og-default.png`,
     logo: `${clinic.url}/logo.png`,
-    description: `${clinic.name}은 서울 중랑구 공릉로에 위치한 한의원으로, 다이어트 한약(${clinic.brands.diet}), 공진단, 무릎관절 NMC 치료를 전문으로 합니다. 대면 진료뿐 아니라 비대면 진료로 전국 어디서나 처방받을 수 있습니다.`,
+    description: `${clinic.name}은 서울 중랑구 공릉로에 위치한 한의원으로, 다이어트 한약(${clinic.brands.diet}), 공진단, 무릎관절 NMC 치료를 전문으로 합니다. 다이어트 한약은 내원 진료로 처방하며, 공진단은 서울 지역 비대면 진료도 가능합니다.`,
     medicalSpecialty: ["TraditionalChinese", "AlternativeMedicine"],
     priceRange: "₩₩",
     currenciesAccepted: "KRW",

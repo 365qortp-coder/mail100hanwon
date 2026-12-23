@@ -65,6 +65,10 @@ export const clinic = {
     onlineFormGongjindan:
       "https://docs.google.com/forms/d/1bY4A3UzxH1jkZQU6azXtrmVwtUxJwKYRRKDo5gLFqo0/viewform",
     naverBooking: "https://naver.me/F88gzvcg",
+    /** 네이버 플레이스 예약 (2026-12-24 내원 전환) */
+    naverReserve: "https://map.naver.com/p/entry/place/1632908709",
+    /** 매일감비환 상담신청 페이지 (다이어트는 내원 진료만) */
+    dietConsult: "https://mail100diet.com/consult",
   },
   domain: "mail100hanwon.co.kr",
   url: "https://mail100hanwon.co.kr",

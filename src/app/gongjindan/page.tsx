@@ -11,7 +11,7 @@ import { getColumnsBySection, getColumnUrl, getColumnImage, type ColumnMeta } fr
 export const metadata: Metadata = buildMetadata({
   title: "공진단 | 원장 직접 제조 · 사향공진단·녹용 2배·총명공진단",
   description:
-    "매일백세한의원 송원석 원장이 직접 제조하는 공진단. 2025년 19,000구+ 원내 직접 조제, 재처방률 72%. 사향공진단·녹용 2배 공진단·총명공진단. 비대면 전국 처방 가능. 0507-1467-0195.",
+    "매일백세한의원 송원석 원장이 직접 제조하는 공진단. 2025년 19,000구+ 원내 직접 조제, 재처방률 72%. 사향공진단·녹용 2배 공진단·총명공진단. 서울 지역 비대면 처방 가능. 0507-1467-0195.",
   path: "/gongjindan",
   ogImage: "/photos/gongjindan-hero.webp",
   keywords: [
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "비대면으로 처방받을 수 있나요?",
-    a: "네, 가능합니다. 카카오톡 또는 전화(0507-1467-0195) 문의 → 구글 설문지 작성 → 원장 전화 상담 → 직접 제조 후 전국 택배 발송(영업일 2~5일). 재진 환자는 절차가 더 간소화됩니다.",
+    a: "네, 서울 지역이면 가능합니다. 카카오톡 또는 전화(0507-1467-0195) 문의 → 구글 설문지 작성 → 원장 전화 상담 → 직접 제조 후 택배 발송(영업일 2~5일). 재진 환자는 절차가 더 간소화됩니다.",
   },
   {
     q: "효과가 얼마나 빨리 나타나나요?",
@@ -178,7 +178,7 @@ export default function GongjindanPage() {
             <p className="text-base md:text-lg text-white/60 leading-[1.75] max-w-[440px] mb-9">
               사향·녹용·당귀·산수유를 한의원에서 직접 조제합니다.
               원장이 직접 복용하고 가족에게도 처방하는 공진단.
-              비대면으로 전국 어디서나 받아보실 수 있습니다.
+              서울 지역은 비대면으로도 받아보실 수 있습니다.
             </p>
 
             <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-9 max-w-[440px]">
@@ -199,7 +199,7 @@ export default function GongjindanPage() {
               ))}
             </div>
 
-            <ContactButtons formLabel="비대면 진료 신청" />
+            <ContactButtons formLabel="비대면 진료 신청 (서울)" />
           </div>
         </div>
       </section>
@@ -212,7 +212,7 @@ export default function GongjindanPage() {
               { num: "3,000회+", label: "누적 처방" },
               { num: "19,000구+", label: "2025년 직접 조제" },
               { num: "72%", label: "재처방률" },
-              { num: "전국", label: "비대면 택배 처방" },
+              { num: "서울", label: "비대면 택배 처방" },
             ].map((s, i) => (
               <div
                 key={s.label}
@@ -429,9 +429,9 @@ export default function GongjindanPage() {
             <span className="text-white/70">처방은 체질 확인 후</span>
           </h2>
           <p className="text-white/45 mb-12 max-w-xl mx-auto text-base leading-[1.8]">
-            안 맞는 분께는 권하지 않습니다. 전화·카카오톡·비대면 신청 모두 가능합니다.
+            안 맞는 분께는 권하지 않습니다. 전화·카카오톡·비대면(서울 지역) 신청 모두 가능합니다.
           </p>
-          <ContactButtons formLabel="비대면 진료 신청" center />
+          <ContactButtons formLabel="비대면 진료 신청 (서울)" center />
           <p className="mt-10 text-white/35 text-sm">
             서울 중랑구 공릉로 21 · 먹골역 도보 5분 · {clinic.contact.phone}
           </p>

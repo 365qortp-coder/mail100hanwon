@@ -48,7 +48,7 @@ export default async function NmcColumnDetailPage({ params }: { params: Params }
         listHref: "/nmc/columns",
         listLabel: "무릎 치료 칼럼",
         ctaLabel: "NMC 무릎 치료 안내",
-        formUrl: clinic.contact.onlineForm,
+        naverUrl: clinic.contact.naverReserve,
       }}
     />
   );

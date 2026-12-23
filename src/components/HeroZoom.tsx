@@ -76,7 +76,7 @@ export function HeroZoom() {
           <div className="hz-photo">
             <Image
               src="/photos/director-interview.webp"
-              alt="서울 중랑구 매일백세한의원 송원석 원장이 비대면 진료 상담을 하는 모습"
+              alt="서울 중랑구 매일백세한의원 송원석 원장이 진료 상담을 하는 모습"
               fill
               priority
               sizes="100vw"
@@ -104,7 +104,7 @@ export function HeroZoom() {
             <li>다이어트 한약</li>
             <li>공진단</li>
             <li>무릎관절 NMC</li>
-            <li>비대면 진료</li>
+            <li>공진단 비대면(서울)</li>
           </ul>
         </div>
 
@@ -112,9 +112,9 @@ export function HeroZoom() {
         <div className="hz-reveal" ref={reveal}>
           <p className="hz-eyebrow">CONSULTATION FIRST</p>
           <h2 className="hz-title">
-            비대면 진료도
+            직접 보고
             <br />
-            똑같이 진료합니다
+            딱 맞게 진료합니다
           </h2>
           <p className="hz-body">꼼꼼하게 상담한 뒤 처방합니다.</p>
           <p className="hz-sign">송원석 원장</p>

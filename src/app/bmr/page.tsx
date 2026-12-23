@@ -282,8 +282,8 @@ export default function BmrPage() {
             매일감비환
           </h2>
           <p className="text-white/60 mb-10 max-w-lg mx-auto text-base leading-relaxed">
-            40~60대 엄마들의 기초대사량 회복에 특화된 다이어트 한약. 체지방 위주로 빼고 근육은 지키며, 비대면으로 전국
-            어디서나 처방받을 수 있습니다.
+            40~60대 엄마들의 기초대사량 회복에 특화된 다이어트 한약. 체지방 위주로 빼고 근육은 지키며,
+            한의원에서 직접 보고 딱 맞게 처방해드려요.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link

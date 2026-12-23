@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     default: `${clinic.name} | 매일감비환 다이어트·공진단·총명공진단`,
     template: `%s | ${clinic.name}`,
   },
-  description: `${clinic.name}은 서울 중랑구 공릉로 21에 위치한 한의원입니다. 매일감비환 다이어트 한약, 공진단, 총명공진단, 통증 치료를 진행하며 비대면 진료로 전국 어디서나 처방받을 수 있습니다.`,
+  description: `${clinic.name}은 서울 중랑구 공릉로 21에 위치한 한의원입니다. 매일감비환 다이어트 한약, 공진단, 총명공진단, 통증 치료를 진행합니다. 다이어트 한약은 내원 진료로, 공진단은 서울 지역 비대면 진료도 가능합니다.`,
   applicationName: clinic.name,
   authors: [{ name: clinic.director.name }],
   generator: "Next.js",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "공진단",
     "총명공진단",
     "수능 공진단",
-    "비대면 한의원",
+    "공진단 비대면",
     "중랑구 한의원",
     "먹골역 한의원",
     "노원 한의원",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     url: clinic.url,
     siteName: clinic.name,
     title: `${clinic.name} | 매일감비환·공진단·총명공진단`,
-    description: `서울 중랑구 매일백세한의원. 매일감비환 다이어트 한약, 공진단, 총명공진단 비대면 처방 가능.`,
+    description: `서울 중랑구 매일백세한의원. 매일감비환 다이어트 한약, 공진단, 총명공진단. 공진단은 서울 지역 비대면 처방 가능.`,
     images: [
       {
         url: "/og-default.png",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: clinic.name,
-    description: "매일감비환 다이어트·공진단·총명공진단 비대면 처방",
+    description: "매일감비환 다이어트·공진단·총명공진단 · 공진단 서울 비대면",
   },
   robots: {
     index: true,

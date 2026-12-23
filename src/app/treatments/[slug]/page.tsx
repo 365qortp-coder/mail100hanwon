@@ -24,7 +24,7 @@ function ctaPropsFor(category: string) {
   if (category === "gongjindan" || category === "chongmyeong") {
     return { formUrl: clinic.contact.onlineFormGongjindan };
   }
-  return { formUrl: clinic.contact.onlineForm };
+  return { formUrl: clinic.contact.dietConsult, formLabel: "상담신청" };
 }
 
 type Params = Promise<{ slug: string }>;
@@ -43,7 +43,7 @@ export async function generateMetadata({
   if (!t) return {};
 
   const title = `${t.name} | 매일백세한의원 송원석 원장`;
-  const description = `${t.summary} 전화 0507-1467-0195, 비대면 진료 가능.`;
+  const description = `${t.summary} 전화 0507-1467-0195${t.category === "gongjindan" || t.category === "chongmyeong" ? ", 서울 지역 비대면 진료 가능" : ""}.`;
 
   return buildMetadata({
     title,
@@ -136,7 +136,9 @@ export default async function TreatmentPage({ params }: { params: Params }) {
               value:
                 t.category === "pain"
                   ? "내원 진료 중심 (침·약침·뜸)"
-                  : "대면 + 비대면 진료 가능 (전국 처방)",
+                  : t.category === "diet"
+                    ? "한의원 내원 진료 (네이버 예약)"
+                    : "대면 + 비대면 진료 (서울 지역)",
             },
             { label: "상담 전화", value: clinic.contact.phone },
           ]}

@@ -14,7 +14,7 @@ import { faqs } from "@/data/faq";
 
 export const metadata: Metadata = buildMetadata({
   title: `${clinic.name} | 매일감비환 다이어트·공진단·통증치료`,
-  description: `서울 중랑구 매일백세한의원 송원석 원장. 매일감비환 다이어트 한약, 공진단, 통증치료. 비대면 진료로 전국 어디서나 처방받으실 수 있습니다. 전화 0507-1467-0195.`,
+  description: `서울 중랑구 매일백세한의원 송원석 원장. 매일감비환 다이어트 한약, 공진단, 통증치료. 다이어트 한약은 내원 진료로, 공진단은 서울 지역 비대면 진료도 가능합니다. 전화 0507-1467-0195.`,
   path: "/",
   keywords: [
     "매일백세한의원",
@@ -23,7 +23,7 @@ export const metadata: Metadata = buildMetadata({
     "감비환",
     "공진단",
     "통증치료",
-    "비대면 한의원",
+    "공진단 비대면",
     "중랑구한의원",
     "먹골역한의원",
   ],
@@ -98,8 +98,8 @@ const personas = [
     desc: "단정적 효과 표현 대신, 체질에 맞는지 솔직하게 말씀드립니다. 안 맞으면 권하지 않습니다.",
   },
   {
-    title: "한의원 멀어서 못 가셨던 분",
-    desc: "비대면 진료로 전국 어디서나 처방받으세요. 구글 설문 → 원장 전화 상담 → 한약 택배.",
+    title: "바빠서 한의원 오기 어려운 분",
+    desc: "공진단은 서울 지역이면 비대면으로 받아보실 수 있어요. 다이어트 한약은 내원 진료로만 처방합니다.",
   },
   {
     title: "무릎 통증으로 계단·걷기가 힘드신 분",
@@ -129,7 +129,7 @@ const eyebrow = (label: string, opts?: { center?: boolean; brand?: boolean; dark
 
 export default function HomePage() {
   const latestColumns = getAllColumns().slice(0, 3);
-  const homePageDesc = `서울 중랑구 매일백세한의원 송원석 원장. 매일감비환 다이어트 한약, 공진단, 무릎관절 NMC. 비대면 진료로 전국 어디서나 처방받으실 수 있습니다. 전화 0507-1467-0195.`;
+  const homePageDesc = `서울 중랑구 매일백세한의원 송원석 원장. 매일감비환 다이어트 한약, 공진단, 무릎관절 NMC. 다이어트 한약은 내원 진료로, 공진단은 서울 지역 비대면 진료도 가능합니다. 전화 0507-1467-0195.`;
 
   return (
     <>
@@ -150,7 +150,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[760px] px-5 md:px-8 py-9 md:py-11 text-center sn-reveal">
           <p className="text-[13px] md:text-[14px] leading-[1.9] text-[#8C8A87]">
             매일백세한의원은 서울 중랑구에서 다이어트 한약(매일감비환)·공진단· 청염단(NMC Protocol)을 처방합니다.
-            송원석 원장이 직접 확인한 한약을 처방하며, 비대면 진료로 전국 어디서나 받아보실 수 있습니다.
+            송원석 원장이 직접 확인한 한약을 처방합니다. 다이어트 한약은 내원 진료로, 공진단은 서울 지역 비대면 진료로도 받아보실 수 있습니다.
           </p>
           <a
             href="https://blog.mail100hanwon.co.kr/"
@@ -174,7 +174,7 @@ export default function HomePage() {
               { num: `${clinic.stats.yearsOpen}년+`, sub: "2016년 개원", note: "장기 운영 한의원" },
               { num: `${(clinic.stats.dietConsults / 10000).toFixed(0)}만+`, sub: "다이어트 누적 진료", note: "축적된 임상 경험" },
               { num: `${(clinic.stats.gongjindanUnits / 10000).toFixed(0)}만구+`, sub: "공진단 원내 제조", note: "직접 빚은 공진단" },
-              { num: "전국", sub: "비대면 진료", note: "어디서나 처방 가능" },
+              { num: "서울", sub: "공진단 비대면", note: "서울 지역 처방 가능" },
             ].map((s, i) => (
               <div key={s.sub} className="sn-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
                 <p className="font-serif text-5xl md:text-6xl text-white tracking-tight mb-2">{s.num}</p>
@@ -269,7 +269,7 @@ export default function HomePage() {
             <h2 className="font-serif text-3xl md:text-4xl leading-tight tracking-[-0.025em] text-[#0a0a0a] mb-5">
               야간·주말·공휴일 진료,
               <br />
-              비대면 처방까지 <span className="whitespace-nowrap">한 곳에서</span>
+              공진단 비대면까지 <span className="whitespace-nowrap">한 곳에서</span>
             </h2>
             <p className="text-base text-[#525252] leading-[1.8] mb-8">
               서울 중랑구 공릉로 21, 먹골역 도보 5분 거리의 매일백세한의원입니다.
@@ -437,7 +437,7 @@ export default function HomePage() {
             </h2>
             <p className="text-sm text-[#525252] max-w-lg mx-auto leading-[1.75]">
               중랑·노원·동대문·광진·성북·남양주·구리·의정부에서 직접 찾아오시고,
-              그 외 지역은 비대면 진료로 전국 어디서나 처방받으십니다.
+              공진단은 서울 지역 비대면 진료도 가능합니다.
             </p>
           </div>
 
@@ -451,14 +451,12 @@ export default function HomePage() {
                 {loc.name}
               </Link>
             ))}
-            <a
-              href={clinic.contact.onlineForm}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/gongjindan"
               className="px-3 py-3 bg-[#0F0D0A] text-white rounded-xl border border-black text-center text-sm font-bold hover:bg-[#2a2a2a] transition-colors duration-300"
             >
-              전국 비대면
-            </a>
+              공진단 비대면
+            </Link>
           </div>
         </div>
       </section>

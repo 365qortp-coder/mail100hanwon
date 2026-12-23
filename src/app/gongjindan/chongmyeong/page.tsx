@@ -246,7 +246,7 @@ export default function ChongmyeongPage() {
           </h2>
           <p className="text-white/70 mb-8 max-w-xl mx-auto">
             수능 3개월 전이 최적 시작 시기입니다. 체질 확인 후 처방합니다.
-            전화·카카오톡·비대면 신청 모두 가능합니다.
+            전화·카카오톡·비대면(서울 지역) 신청 모두 가능합니다.
           </p>
           <div className="max-w-xl mx-auto">
             <CTAButtons formUrl={clinic.contact.onlineFormGongjindan} formLabel="총명공진단 상담 신청" />

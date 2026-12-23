@@ -80,8 +80,8 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href={clinic.contact.onlineForm} target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-white transition-colors duration-200">
-                    비대면 신청
+                  <a href={clinic.contact.onlineFormGongjindan} target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-white transition-colors duration-200">
+                    공진단 비대면 신청
                   </a>
                 </li>
                 <li>

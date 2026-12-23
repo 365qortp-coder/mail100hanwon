@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "비대면으로 처방받을 수 있나요?",
-    a: "가능합니다. 카카오톡 또는 전화(0507-1467-0195) 문의 → 구글 설문지 작성 → 송원석 원장 직접 전화 상담 → 원내 직접 조제 후 전국 택배 발송(영업일 2~5일).",
+    a: "서울 지역이면 가능합니다. 카카오톡 또는 전화(0507-1467-0195) 문의 → 구글 설문지 작성 → 송원석 원장 직접 전화 상담 → 원내 직접 조제 후 택배 발송(영업일 2~5일).",
   },
 ];
 
@@ -292,7 +292,7 @@ export default function NokyongPage() {
             체질 확인 후 처방합니다
           </h2>
           <p className="text-white/70 mb-8 max-w-xl mx-auto">
-            전화·카카오톡·비대면 신청 모두 가능합니다. 서울 중랑구 내원 또는 전국 택배 처방.
+            전화·카카오톡·비대면(서울 지역) 신청 모두 가능합니다. 서울 중랑구 내원 또는 서울 지역 택배 처방.
           </p>
           <div className="max-w-xl mx-auto">
             <CTAButtons formUrl={clinic.contact.onlineFormGongjindan} formLabel="녹용공진단 상담 신청" />

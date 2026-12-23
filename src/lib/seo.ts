@@ -31,7 +31,7 @@ export function buildMetadata({
     "먹골역한의원",
     "다이어트 한약",
     "공진단",
-    "비대면 한의원",
+    "공진단 비대면",
     ...keywords,
   ];
 
