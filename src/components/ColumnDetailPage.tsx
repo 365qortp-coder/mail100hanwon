@@ -57,6 +57,26 @@ export function ColumnDetailPage({ col, related, section }: Props) {
         )}
       />
 
+      {col.videos && (
+        <Script
+          id={`video-schema-${col.slug}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLdScript(
+            col.videos.map((v) => ({
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              name: v.title,
+              description: v.description ?? v.title,
+              thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+              ...(v.uploadDate ? { uploadDate: v.uploadDate } : {}),
+              ...(v.seconds ? { duration: `PT${Math.floor(v.seconds / 60)}M${v.seconds % 60}S` } : {}),
+              embedUrl: `https://www.youtube.com/embed/${v.id}`,
+              contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+            }))
+          )}
+        />
+      )}
+
       <article className="mx-auto max-w-3xl px-5 md:px-8 py-10 md:py-14">
         {section.href === "/diet" && <DietNotice compact />}
         <header className="mb-10 pb-7 border-b border-black/[0.07]">
@@ -99,6 +119,39 @@ export function ColumnDetailPage({ col, related, section }: Props) {
               unoptimized
             />
           </div>
+        )}
+
+        {col.videos && (
+          <section className="mb-10" aria-label="영상으로 보기">
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#8C8A87] mb-3">영상으로 보기</p>
+            <div className="space-y-6">
+              {col.videos.map((v) => (
+                <figure key={v.id}>
+                  <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${v.id}${v.start ? `?start=${v.start}` : ""}`}
+                      title={v.title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="absolute inset-0 w-full h-full"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-sm text-[#525252]">
+                    <a
+                      href={`https://youtu.be/${v.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#0a0a0a] underline"
+                    >
+                      {v.title}
+                    </a>
+                    {v.description && <span> — {v.description}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
         )}
 
         <div

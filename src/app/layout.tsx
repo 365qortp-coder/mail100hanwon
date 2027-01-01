@@ -24,7 +24,8 @@ const serif = Noto_Serif_KR({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#15803d",
+  // 폰 브라우저 맨 위 주소창 색. 2027-01-01 원장님 요청으로 초록 → 흰색
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

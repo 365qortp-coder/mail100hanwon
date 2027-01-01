@@ -2,7 +2,7 @@
 title: "감비환 복용법 완전 정리 — 단계 조절부터 주의사항까지"
 description: "감비환 복용법의 핵심인 1~8단계 용량 조절 방식, 단계를 낮춰야 하는 기준, 감량기·요요방지기 구분까지 한눈에 정리했습니다."
 date: "2026-09-18"
-modified: "2026-09-18"
+modified: "2027-01-01"
 category: "다이어트"
 keywords:
   - "감비환"
@@ -18,6 +18,18 @@ source:
   keyword: "감비환"
   volume: 9510
   group: "감비환"
+videos:
+  - id: "hZNERjmJDOQ"
+    title: "감비환 복용 방법"
+    description: "식단 조절과 함께 먹는 법 (1분 5초부터 재생됩니다)"
+    start: 65
+    uploadDate: "2023-03-05T21:17:48-08:00"
+    seconds: 365
+  - id: "d7Lx96A0fqA"
+    title: "나에게 맞는 단계를 찾는 방법"
+    description: "몸의 반응을 보며 감비환 단계를 고르는 법"
+    uploadDate: "2025-03-23T17:32:41-07:00"
+    seconds: 110
 ---
 ## 감비환 복용법, 핵심은 '단계별 용량 조절'입니다
 

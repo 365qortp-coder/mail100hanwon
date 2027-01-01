@@ -80,6 +80,9 @@ export function HeroZoom() {
               fill
               priority
               sizes="100vw"
+              // 폰(세로 화면)에선 사진을 2~3배 키워 꽉 채우는데, 자동 축소본(828~1080px·화질 75)이
+              // 나가서 흐렸다. 원본(1600px)을 그대로 보낸다.
+              unoptimized
             />
           </div>
         </div>

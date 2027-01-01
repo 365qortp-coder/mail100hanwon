@@ -30,6 +30,8 @@ export type ColumnMeta = {
   category: string;
   keywords: string[];
   source?: { type: "youtube" | "original"; url?: string; videoId?: string };
+  /** 글 안에 함께 보여 줄 유튜브 영상들 (frontmatter `videos:`) */
+  videos?: ColumnVideo[];
   image?: string;
   imageAlt?: string;
   imageCredit?: string;
@@ -39,6 +41,29 @@ export type ColumnMeta = {
   /** 관리 앱 쪽 글 번호 — 같은 글이 두 번 배달되는 것을 막는 데 씀 */
   sourceId?: string;
 };
+
+export type ColumnVideo = {
+  /** 유튜브 영상 번호 (youtu.be/ 뒤 11자리) */
+  id: string;
+  title: string;
+  /** 한 줄 설명 */
+  description?: string;
+  /** 몇 초부터 재생할지 */
+  start?: number;
+  /** 유튜브에 올린 날 (검색엔진 영상 정보용) */
+  uploadDate?: string;
+  /** 길이(초) */
+  seconds?: number;
+};
+
+function toVideos(v: unknown): ColumnVideo[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const list = v.filter(
+    (x): x is ColumnVideo =>
+      !!x && typeof x.id === "string" && /^[\w-]{11}$/.test(x.id) && typeof x.title === "string"
+  );
+  return list.length ? list : undefined;
+}
 
 export type Column = ColumnMeta & {
   content: string;
@@ -87,6 +112,7 @@ export function getColumnMeta(slug: string): ColumnMeta | null {
     category: data.category ?? "건강",
     keywords: data.keywords ?? [],
     source: data.source,
+    videos: toVideos(data.videos),
     image: data.image,
     imageAlt: data.imageAlt,
     imageCredit: data.imageCredit,
@@ -123,6 +149,7 @@ export async function getColumn(
     category: data.category ?? "건강",
     keywords: data.keywords ?? [],
     source: data.source,
+    videos: toVideos(data.videos),
     image: data.image,
     imageAlt: data.imageAlt,
     imageCredit: data.imageCredit,
