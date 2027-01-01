@@ -43,13 +43,12 @@ const CLINICAL_DATA = `
 - 부작용은 개인이 버틸 수 있는 용량보다 강하게 복용할 때 발생(두통·울렁거림·불면·떨림·두근거림).
 - 1~8단계 미세 조정: 알약 개수로 복용량을 조절하며, 반응이 강하면 한 단계 낮춘다.
 - 처방 기간은 감량기와 요요방지기를 구분해 설계한다.
-- 진료 방식: 2026년 12월 24일부터 한의원 내원 진료로만 처방한다(네이버 예약). 다이어트 한약은 비대면·택배 처방이 없다.
-  다이어트 글에는 '비대면', '택배', '전국 어디서나', '설문지로 신청' 같은 표현을 절대 쓰지 않는다.
+- 진료 방식: 한의원 내원 진료로 처방한다(네이버 예약).
+  '비대면', '택배', '원격', '전국 어디서나', '설문지로 신청' 같은 표현은 어떤 글에도 절대 쓰지 않는다.
   지방 거주자 질문이 나오면: 카카오톡으로 사는 지역을 남기면, 가까운 곳에서 똑같은 진료가 가능해질 때 가장 먼저 연락드린다.
 
 [공진단]
-- 사향·녹용·당귀·산수유 등 한약재로 원내에서 직접 제조. 총명공진단은 수험생·집중력 관리 목적의 변방.
-- 비대면 진료는 공진단(총명공진단 포함)만, 서울 지역에 한해 가능(설문 → 전화 상담 → 택배). '전국'이라고 쓰지 않는다.
+- 공진단·녹용·사향 글은 공진단 전용 사이트(gongjindan.io.kr)가 맡는다. 이 사이트 글에서는 공진단을 중심 주제로 다루지 않는다.
 
 [무릎·통증]
 - 침·약침·한약을 함께 쓰는 접근. 퇴행성 변화의 단계와 동반 질환에 따라 방향이 달라진다.
@@ -94,6 +93,52 @@ async function addWikiLinks(markdown) {
   }
   return out;
 }
+const GONGJIN_RE = /공진단|녹용|사향/;
+const SKIP_FILE = path.join(__dirname, "data", "gap-skip.json");
+const SKIP_DAYS = 60;
+function readSkips() {
+  try {
+    return JSON.parse(fs.readFileSync(SKIP_FILE, "utf8"));
+  } catch {
+    return {};
+  }
+}
+function recentlySkipped(kw) {
+  if (!kw) return false;
+  const s = readSkips()[String(kw).replace(/\s+/g, "")];
+  return !!s && Date.now() - new Date(s.date).getTime() < SKIP_DAYS * 86400000;
+}
+function rememberSkip(kw, reason) {
+  if (!kw || process.env.DRY_RUN === "1") return;
+  const all = readSkips();
+  all[String(kw).replace(/\s+/g, "")] = { date: new Date().toISOString().slice(0, 10), reason };
+  fs.writeFileSync(SKIP_FILE, JSON.stringify(all, null, 2) + "\n");
+}
+
+// NO-TELEMED-01 (2027-01-01): 원장님 지시 "비대면진료 이야기 빼고". 프롬프트로 막아도 새어 나오면 그 문장을 지운다.
+// 제목(#)·질문 줄에 나오면 그 줄과 바로 아래 답 단락까지 통째로 뺀다.
+const TELEMED_RE = /비대면|택배|원격\s*(진료|처방)|설문지/;
+function dropTelemedicine(md) {
+  const blocks = md.split(/\n{2,}/);
+  const out = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (!TELEMED_RE.test(b)) { out.push(b); continue; }
+    const first = b.split("\n")[0];
+    if (/^(#{1,6}\s|\*\*Q|Q\.)/.test(first)) {
+      // 질문·소제목 블록 → 본인 블록 버리고, 소제목이면 다음 단락(답)도 버린다
+      if (/^#{1,6}\s/.test(first) && b.split("\n").length === 1 && i + 1 < blocks.length && !/^#{1,6}\s/.test(blocks[i + 1])) i++;
+      continue;
+    }
+    const kept = b
+      .split("\n")
+      .map((line) => (TELEMED_RE.test(line) ? line.split(/(?<=[.!?。])\s+/).filter((s) => !TELEMED_RE.test(s)).join(" ") : line))
+      .filter((line) => line.trim() && !/^\s*([-*]|\d+\.)\s*$/.test(line));
+    if (kept.join("").trim()) out.push(kept.join("\n"));
+  }
+  return out.join("\n\n");
+}
+
 function skip(msg) {
   console.log(`↷ ${msg}`);
   process.exit(0);
@@ -200,7 +245,9 @@ async function main() {
   //     실측 예 — "공진단 부작용"은 네이버 월 20회, "공진단 먹는법"은 3,880회)
   // GONGJINDAN-MOVE-01 (2026-11-09): 공진단·총명공진단은 이제 공진단 전용 사이트(gongjindan.io.kr)가 맡는다.
   // 왜: 같은 주제 글이 두 사이트에 있으면 검색에서 서로 깎아 먹는다. 원장님 지시로 공진단 메인은 gongjindan.io.kr.
-  const notGongjindan = (t) => !/공진단/.test(`${t.topic ?? ""} ${t.keyword ?? ""}`);
+  // SKIP-MEMORY-01 (2027-01-01): 녹용을 쓰면 AI가 "공진단" 분류로 써서 매일 버려지고, 다음 날 또 녹용을 골랐다
+  // (12/21~12/31 11일 연속 발행 0건). 녹용·사향도 공진단 사이트 몫으로 빼고, 버린 검색어는 60일간 다시 고르지 않는다.
+  const notGongjindan = (t) => !GONGJIN_RE.test(`${t.topic ?? ""} ${t.keyword ?? ""}`) && !recentlySkipped(t.keyword ?? t.topic) && !recentlySkipped(t.topic);
   let fresh = topics
     .filter(notGongjindan)
     .filter((t) => !alreadyCovered(t.topic, existing) && !tooManyOnTopic(t.topic, existing));
@@ -213,7 +260,7 @@ async function main() {
     try {
       const pool = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "seo-keywords.json"), "utf8"));
       fresh = pool
-        .filter((p) => !/공진단/.test(p.keyword ?? ""))
+        .filter((p) => !GONGJIN_RE.test(p.keyword ?? "") && !recentlySkipped(p.keyword))
         .filter((p) => !alreadyCovered(p.keyword, existing, p.keyword) && !tooManyOnTopic(p.keyword, existing))
         .slice(0, 10)
         .map((p) => ({ topic: p.keyword, group: p.group, keyword: p.keyword, volume: p.volume, missRate: null }));
@@ -310,6 +357,9 @@ async function main() {
     "- 임상 서술은 ①어떤 고민으로 오는가 ②무엇을 확인하는가 ③왜 그렇게 보는가 ④어떤 방향으로 설계하는가 까지만.",
     "  그 다음의 결과·호전·후기는 절대 쓰지 않습니다.",
     "- 없는 수치·연구·URL을 지어내지 않습니다.",
+    "【쓰지 않는 이야기】",
+    "- 비대면 진료·택배 발송·원격 처방·설문지 신청 이야기는 본문·자주 묻는 질문 어디에도 쓰지 않습니다. 진료 안내는 '한의원 내원(네이버 예약)'으로만 씁니다.",
+    "- 공진단·녹용·사향을 글의 중심 주제로 삼지 않습니다(공진단 전용 사이트 담당).",
   ].join("\n");
 
   const TOPIC_LINE = [
@@ -450,7 +500,10 @@ async function main() {
   // 2개로 제한하는 이유: 매 칼럼에 링크가 쏟아지면 자연스러운 참고 링크가 아니라 링크 심기로 읽힌다.
   parsed.body_markdown = await addWikiLinks(parsed.body_markdown);
 
+  parsed.body_markdown = dropTelemedicine(parsed.body_markdown);
+
   if (["공진단", "총명공진단"].includes(parsed.category)) {
+    rememberSkip(pick.keyword ?? pick.topic, "공진단 분류");
     skip(`공진단 주제라 쓰지 않습니다 (gongjindan.io.kr 담당): ${parsed.title}`);
   }
   const category = ALLOWED_CATEGORIES.includes(parsed.category) ? parsed.category : "한방건강";

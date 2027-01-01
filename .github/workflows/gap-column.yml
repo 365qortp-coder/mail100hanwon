@@ -50,6 +50,11 @@ jobs:
         run: |
           git config user.name "Mail100han Bot"
           git config user.email "bot@mail100hanwon.co.kr"
+          # 건너뛴 검색어 기록(gap-skip.json)만 바뀐 날은 칼럼 없이 기록만 저장한다
+          git add scripts/data/gap-skip.json 2>/dev/null || true
+          if [ -z "$(git status --porcelain content/)" ] && ! git diff --cached --quiet; then
+            git commit -m "chore(columns): 건너뛴 검색어 기록" && git push
+          fi
           if [ -n "$(git status --porcelain content/)" ]; then
             git add content/
             git commit -m "chore(columns): 실측 갭 기반 칼럼 자동 발행"
