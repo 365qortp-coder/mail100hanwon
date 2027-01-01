@@ -78,7 +78,7 @@ export function ColumnDetailPage({ col, related, section }: Props) {
       )}
 
       <article className="mx-auto max-w-3xl px-5 md:px-8 py-10 md:py-14">
-        {section.href === "/diet" && <DietNotice compact />}
+        {section.href === "/diet" && col.dietNotice !== false && <DietNotice compact />}
         <header className="mb-10 pb-7 border-b border-black/[0.07]">
           <div className="flex items-center gap-2 text-xs text-[#888] mb-4">
             <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F5] text-[#525252] font-bold">

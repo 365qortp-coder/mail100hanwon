@@ -32,6 +32,8 @@ export type ColumnMeta = {
   source?: { type: "youtube" | "original"; url?: string; videoId?: string };
   /** 글 안에 함께 보여 줄 유튜브 영상들 (frontmatter `videos:`) */
   videos?: ColumnVideo[];
+  /** false면 다이어트 칼럼 위쪽 안내 상자(DietNotice)를 이 글에서 숨김 */
+  dietNotice?: boolean;
   image?: string;
   imageAlt?: string;
   imageCredit?: string;
@@ -113,6 +115,7 @@ export function getColumnMeta(slug: string): ColumnMeta | null {
     keywords: data.keywords ?? [],
     source: data.source,
     videos: toVideos(data.videos),
+    dietNotice: data.dietNotice === false ? false : undefined,
     image: data.image,
     imageAlt: data.imageAlt,
     imageCredit: data.imageCredit,
@@ -150,6 +153,7 @@ export async function getColumn(
     keywords: data.keywords ?? [],
     source: data.source,
     videos: toVideos(data.videos),
+    dietNotice: data.dietNotice === false ? false : undefined,
     image: data.image,
     imageAlt: data.imageAlt,
     imageCredit: data.imageCredit,
