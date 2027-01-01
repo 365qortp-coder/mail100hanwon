@@ -79,6 +79,16 @@ export function ColumnDetailPage({ col, related, section }: Props) {
 
       <article className="mx-auto max-w-3xl px-5 md:px-8 py-10 md:py-14">
         {section.href === "/diet" && col.dietNotice !== false && <DietNotice compact />}
+        {/* INDEX-LINK-01 (2027-01-01): 공진단 칼럼에서 공진단 전문 사이트로 가는 길 */}
+        {section.href === "/gongjindan" && (
+          <p className="my-6 rounded-2xl border border-black/[0.08] bg-[#F8F6F2] px-5 py-4 text-sm leading-relaxed">
+            공진단 칼럼과 한약재 백과는{" "}
+            <a href="https://gongjindan.io.kr/" className="font-bold text-[var(--brand-primary)] underline underline-offset-4">
+              공진단 전문 사이트(gongjindan.io.kr)
+            </a>
+            에 더 자세히 정리해 두었습니다.
+          </p>
+        )}
         <header className="mb-10 pb-7 border-b border-black/[0.07]">
           <div className="flex items-center gap-2 text-xs text-[#888] mb-4">
             <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F5] text-[#525252] font-bold">

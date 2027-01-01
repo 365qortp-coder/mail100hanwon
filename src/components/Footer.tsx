@@ -90,6 +90,12 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
+                  {/* INDEX-LINK-01 (2027-01-01): 공진단 전문 사이트로 가는 길. 외부 링크가 0개라 구글·네이버가 찾아오지 않았다 */}
+                  <a href="https://gongjindan.io.kr/" rel="noopener" className="text-sm text-white/55 hover:text-white transition-colors duration-200">
+                    공진단 전문 사이트
+                  </a>
+                </li>
+                <li>
                   <a href="https://hanbangwiki.kr" rel="noopener" className="text-sm text-white/55 hover:text-white transition-colors duration-200">
                     한방위키 · 한의학 정보 백과
                   </a>

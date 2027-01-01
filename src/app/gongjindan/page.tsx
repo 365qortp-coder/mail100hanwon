@@ -204,6 +204,15 @@ export default function GongjindanPage() {
         </div>
       </section>
 
+      {/* INDEX-LINK-01 (2027-01-01): 공진단 전문 사이트 안내 */}
+      <section className="bg-[#1a1a18] border-t border-white/[0.06]">
+        <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12 py-5 text-center">
+          <a href="https://gongjindan.io.kr/" className="text-sm md:text-base text-white/75 hover:text-white transition-colors duration-200">
+            공진단 칼럼·한약재 백과는 <strong className="text-[var(--brand-primary)]">공진단 전문 사이트(gongjindan.io.kr)</strong>에 더 자세히 정리해 두었습니다 →
+          </a>
+        </div>
+      </section>
+
       {/* ── 02 · TRUST STRIP ── */}
       <section className="bg-[var(--brand-primary)]">
         <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12 py-8 md:py-10">
