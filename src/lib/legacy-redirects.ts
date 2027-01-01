@@ -276,4 +276,9 @@ export const legacyRedirects = [
   { source: "/diet/columns/공진단-종류별-효능과-적합-대상-한눈에-정리-사양녹용총명공진단-intro-iRAdoN", destination: "/gongjindan/columns/sahyang-vs-nokyong-gongjindan", permanent: true },
   { source: "/gongjindan/columns/공진단-종류별-효능과-적합-대상-한눈에-정리-사양녹용총명공진단-intro-iRAdoN", destination: "/gongjindan/columns/sahyang-vs-nokyong-gongjindan", permanent: true },
   { source: "/nmc/columns/공진단-종류별-효능과-적합-대상-한눈에-정리-사양녹용총명공진단-intro-iRAdoN", destination: "/gongjindan/columns/sahyang-vs-nokyong-gongjindan", permanent: true },
+  // DEDUPE-03 (2027-01-01): 같은 날 같은 검색어("무릎")로 두 편 발행 → 먼저 나간 글로 합침
+  { source: "/columns/knee-pain-cause-treatment-sau1", destination: "/nmc/columns/knee-pain-cause-and-care-0i10", permanent: true },
+  { source: "/diet/columns/knee-pain-cause-treatment-sau1", destination: "/nmc/columns/knee-pain-cause-and-care-0i10", permanent: true },
+  { source: "/gongjindan/columns/knee-pain-cause-treatment-sau1", destination: "/nmc/columns/knee-pain-cause-and-care-0i10", permanent: true },
+  { source: "/nmc/columns/knee-pain-cause-treatment-sau1", destination: "/nmc/columns/knee-pain-cause-and-care-0i10", permanent: true },
 ];

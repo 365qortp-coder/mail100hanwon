@@ -198,7 +198,9 @@ function alreadyCovered(topic, existing, keyword) {
   const target = norm(keyword);
   return existing.some((c) => {
     // ① 이미 같은 검색어를 노린 글이 있으면 중복 (제목이 달라도)
-    if (target && target.length >= 3) {
+    // DEDUPE-03 (2027-01-01): 3글자 이상만 보던 탓에 "무릎"(2글자)이 걸러지지 않아
+    // 같은 날 무릎 칼럼 두 편이 나갔다. 완전히 같은 검색어 비교라 2글자도 안전하다.
+    if (target && target.length >= 2) {
       if (norm(c.keyword) === target) return true;
       if ((c.keywords ?? []).some((k) => norm(k) === target)) return true;
     }
